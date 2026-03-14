@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PranaGraf Materials & Technologies — Executive Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-mid: #1E293B;
+    --navy-light: #334155;
+    --blue: #2563EB;
+    --blue-light: #3B82F6;
+    --blue-glow: #BFDBFE;
+    --green: #22C55E;
+    --green-light: #BBF7D0;
+    --amber: #F59E0B;
+    --red: #EF4444;
+    --white: #FFFFFF;
+    --grey-50: #F8FAFC;
+    --grey-100: #F1F5F9;
+    --grey-200: #E2E8F0;
+    --grey-300: #CBD5E1;
+    --grey-500: #64748B;
+    --grey-700: #334155;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--grey-50);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 1rem; }
+  .logo-mark {
+    width: 34px; height: 34px; background: linear-gradient(135deg, var(--blue), #1D4ED8);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; color: white; font-size: 16px; font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  .brand-name { color: white; font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .brand-sub { color: var(--grey-500); font-size: 11px; font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; color: var(--grey-500); border: none;
+    background: transparent; letter-spacing: 0.2px;
+  }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.06); }
+  .nav-tab.active { color: white; background: var(--blue); }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .btn-action {
+    padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px; border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ghost { background: rgba(255,255,255,0.07); color: var(--grey-300); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); color: white; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: var(--blue-light); }
+  .date-badge {
+    color: var(--grey-500); font-size: 11.5px; padding: 5px 10px;
+    background: rgba(255,255,255,0.04); border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── PANELS ── */
+  .panel { display: none; animation: fadeUp 0.35s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2a4a 50%, #0d1f3c 100%);
+    padding: 4rem 2.5rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,99,235,0.15) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: -80px; right: -80px; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; position: relative; z-index: 1; max-width: 1200px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3);
+    color: #93C5FD; padding: 5px 12px; border-radius: 100px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 1.2rem;
+  }
+  .hero-badge::before { content: '●'; color: var(--blue-light); font-size: 8px; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: white; line-height: 1.15; margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: #93C5FD; font-style: italic; }
+  .hero-sub { color: #94A3B8; font-size: 15px; font-weight: 400; line-height: 1.6; margin-bottom: 2rem; }
+  .info-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .info-block {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .info-block-icon { font-size: 18px; margin-bottom: 6px; }
+  .info-block-title { color: #94A3B8; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 4px; }
+  .info-block-val { color: white; font-size: 13px; font-weight: 500; }
+
+  /* ── KPI TILES ── */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    padding: 1.5rem 2.5rem; background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .kpi-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 18px 20px;
+    position: relative; overflow: hidden; transition: border-color 0.2s;
+  }
+  .kpi-card:hover { border-color: rgba(37,99,235,0.4); }
+  .kpi-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), transparent);
+  }
+  .kpi-label { color: #94A3B8; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; margin-bottom: 8px; }
+  .kpi-value { color: white; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; font-family: 'DM Serif Display', serif; }
+  .kpi-delta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 100px;
+  }
+  .kpi-delta.up { color: var(--green); background: rgba(34,197,94,0.1); }
+  .kpi-delta.down { color: var(--red); background: rgba(239,68,68,0.1); }
+  .kpi-sub { color: #64748B; font-size: 10.5px; margin-top: 4px; }
+
+  /* ── SECTION BODY ── */
+  .section-body { padding: 2rem 2.5rem; }
+  .section-header { margin-bottom: 1.5rem; }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.3px; font-family: 'DM Serif Display', serif; }
+  .section-desc { color: var(--text-secondary); font-size: 13px; margin-top: 3px; }
+
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .chart-grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .chart-card {
+    background: white; border: 1px solid var(--grey-200); border-radius: 14px;
+    padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .chart-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+  .chart-card-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.2px; }
+  .chart-card-sub { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+  .chart-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 100px;
+    letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .badge-blue { background: var(--blue-glow); color: #1D4ED8; }
+  .badge-green { background: var(--green-light); color: #166534; }
+  .badge-amber { background: #FEF3C7; color: #92400E; }
+  canvas { max-height: 240px; }
+
+  /* ── METRICS ROW ── */
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .metric-card {
+    background: white; border: 1px solid var(--grey-200); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .metric-label { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 600; margin-bottom: 6px; }
+  .metric-value { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; font-family: 'DM Serif Display', serif; }
+  .metric-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+  .metric-bar { height: 3px; background: var(--grey-100); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+  .metric-bar-fill { height: 100%; border-radius: 2px; background: var(--blue); }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .data-table thead th {
+    background: var(--grey-50); padding: 10px 14px; text-align: left;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--grey-200);
+  }
+  .data-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--grey-100); color: var(--text-secondary); }
+  .data-table tbody tr:hover { background: var(--grey-50); }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .td-bold { font-weight: 600; color: var(--text-primary) !important; }
+  .td-right { text-align: right; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 10px; font-weight: 700; }
+  .pill-green { background: var(--green-light); color: #166534; }
+  .pill-amber { background: #FEF3C7; color: #92400E; }
+  .pill-red { background: #FEE2E2; color: #991B1B; }
+
+  /* ── HERO STATS on right ── */
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero-stat {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px;
+  }
+  .hero-stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: white; letter-spacing: -1px; }
+  .hero-stat-label { color: #64748B; font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; margin-top: 4px; }
+  .hero-stat-change { color: var(--green); font-size: 12px; font-weight: 600; margin-top: 6px; }
+
+  /* ── CLOSING SLIDE ── */
+  .closing {
+    min-height: calc(100vh - 60px);
+    background: linear-gradient(160deg, var(--navy) 0%, #0d1a2e 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37,99,235,0.12) 0%, transparent 70%);
+  }
+  .closing-inner { position: relative; z-index: 1; }
+  .closing h2 {
+    font-family: 'DM Serif Display', serif; font-size: 4.5rem; color: white;
+    letter-spacing: -1px; margin-bottom: 1.5rem; line-height: 1;
+  }
+  .closing h2 span { color: #93C5FD; font-style: italic; }
+  .closing-msg { color: #94A3B8; font-size: 18px; max-width: 500px; margin: 0 auto 3rem; line-height: 1.6; }
+  .closing-divider { width: 60px; height: 2px; background: var(--blue); margin: 0 auto 3rem; border-radius: 2px; }
+  .closing-author { color: white; font-size: 16px; font-weight: 600; }
+  .closing-role { color: #64748B; font-size: 13px; margin-top: 4px; }
+  .geo-deco {
+    position: absolute; opacity: 0.04;
+    font-size: 600px; font-family: 'DM Serif Display', serif; color: white;
+    top: -200px; right: -100px; user-select: none; line-height: 1;
+  }
+
+  /* ── UPLOAD PANEL ── */
+  .upload-zone {
+    border: 2px dashed var(--grey-200); border-radius: 12px; padding: 2.5rem;
+    text-align: center; background: white; cursor: pointer; transition: all 0.2s;
+  }
+  .upload-zone:hover { border-color: var(--blue); background: var(--grey-50); }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .upload-title { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .upload-sub { color: var(--text-secondary); font-size: 12.5px; }
+  .connect-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .connect-btn {
+    border: 1px solid var(--grey-200); border-radius: 10px; padding: 14px 16px;
+    background: white; cursor: pointer; transition: all 0.2s; text-align: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .connect-btn:hover { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
+  .connect-btn-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .connect-btn-label { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .connect-btn-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--navy); color: white; padding: 12px 20px; border-radius: 10px;
+    font-size: 13px; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transform: translateY(20px); opacity: 0; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 8px;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid, .chart-grid-2, .chart-grid-3, .metrics-row { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .info-blocks { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .connect-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .kpi-row { grid-template-columns: 1fr; }
+    .nav-tabs { display: none; }
+    .hero { padding: 2.5rem 1.5rem; }
+    .section-body { padding: 1.5rem; }
+    .kpi-row { padding: 1rem 1.5rem; }
+  }
+
+  /* ── PRINT/PDF ── */
+  @media print {
+    .topbar { display: none; }
+    .panel { display: block !important; page-break-after: always; }
+    body { background: white; }
+  }
+
+  /* ── SUPPLIER BAR ── */
+  .supplier-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .supplier-name { min-width: 140px; font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+  .supplier-bar-wrap { flex: 1; background: var(--grey-100); border-radius: 100px; height: 8px; overflow: hidden; }
+  .supplier-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue), #60A5FA); }
+  .supplier-val { min-width: 60px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text-primary); }
+
+  /* ── PROGRESS TILES ── */
+  .fin-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .fin-tile {
+    background: white; border: 1px solid var(--grey-200); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .fin-tile-label { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 600; margin-bottom: 8px; }
+  .fin-tile-val { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; font-family: 'DM Serif Display', serif; }
+  .fin-tile-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+  .fin-tile-accent { font-size: 11.5px; font-weight: 700; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">PG</div>
+    <div>
+      <div class="brand-name">PranaGraf Materials & Technologies</div>
+      <div class="brand-sub">Executive Intelligence Dashboard</div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('p1', this)">Overview</button>
+    <button class="nav-tab" onclick="showPanel('p2', this)">Production</button>
+    <button class="nav-tab" onclick="showPanel('p3', this)">Inventory</button>
+    <button class="nav-tab" onclick="showPanel('p4', this)">Procurement</button>
+    <button class="nav-tab" onclick="showPanel('p5', this)">Finance</button>
+    <button class="nav-tab" onclick="showPanel('p6', this)">Data Connect</button>
+  </div>
+
+  <div class="topbar-right">
+    <span class="date-badge">FY 2024–25 · Q4</span>
+    <button class="btn-action btn-ghost" onclick="downloadPDF()">⬇ Export PDF</button>
+    <button class="btn-action btn-primary" onclick="showToast('Dashboard refreshed ✓')">↺ Refresh</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 1 — EXECUTIVE INTRODUCTION          -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p1" class="panel active">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">ERP & Digital Transformation · FY 2024-25</div>
+        <h1>Digital Intelligence<br>Dashboard for <span>PranaGraf</span></h1>
+        <p class="hero-sub">ERP & Data-Driven Manufacturing Visibility — Empowering leadership with real-time analytics across production, inventory, procurement and financial performance.</p>
+        <div class="info-blocks">
+          <div class="info-block">
+            <div class="info-block-icon">🔬</div>
+            <div class="info-block-title">Core Business</div>
+            <div class="info-block-val">Graphite & Graphene Manufacturing</div>
+          </div>
+          <div class="info-block">
+            <div class="info-block-icon">🌐</div>
+            <div class="info-block-title">Market Reach</div>
+            <div class="info-block-val">Global Industrial Supply</div>
+          </div>
+          <div class="info-block">
+            <div class="info-block-icon">⚙️</div>
+            <div class="info-block-title">ERP Vision</div>
+            <div class="info-block-val">Digital ERP & Analytics Platform</div>
+          </div>
+          <div class="info-block">
+            <div class="info-block-icon">📊</div>
+            <div class="info-block-title">Data Strategy</div>
+            <div class="info-block-val">Real-Time Business Intelligence</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">₹284Cr</div>
+            <div class="hero-stat-label">Annual Revenue</div>
+            <div class="hero-stat-change">↑ 18.4% YoY</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">94.2%</div>
+            <div class="hero-stat-label">Plant Utilisation</div>
+            <div class="hero-stat-change">↑ 3.1% QoQ</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">₹63Cr</div>
+            <div class="hero-stat-label">Inventory Value</div>
+            <div class="hero-stat-change">↓ 2.1% optimised</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">22.4%</div>
+            <div class="hero-stat-label">EBITDA Margin</div>
+            <div class="hero-stat-change">↑ 1.8% YoY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Production Output</div>
+      <div class="kpi-value">18,420 MT</div>
+      <span class="kpi-delta up">↑ 12.3%</span>
+      <div class="kpi-sub">vs. 16,400 MT previous year</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inventory Value</div>
+      <div class="kpi-value">₹63.2 Cr</div>
+      <span class="kpi-delta up">↑ 4.2%</span>
+      <div class="kpi-sub">Finished + WIP + Raw Material</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Monthly Revenue</div>
+      <div class="kpi-value">₹23.7 Cr</div>
+      <span class="kpi-delta up">↑ 9.8%</span>
+      <div class="kpi-sub">March 2025 actuals</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">EBITDA Margin</div>
+      <div class="kpi-value">22.4%</div>
+      <span class="kpi-delta up">↑ 1.8%</span>
+      <div class="kpi-sub">Target: 24% by Q2 FY26</div>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="section-header">
+      <div class="section-title">Company Overview</div>
+      <div class="section-desc">Performance snapshot across all business verticals — FY 2024-25</div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Revenue Trend — FY 2024-25</div>
+            <div class="chart-card-sub">Monthly actuals vs. forecast (₹ Crore)</div>
+          </div>
+          <span class="chart-badge badge-blue">Monthly</span>
+        </div>
+        <canvas id="overviewRevenueChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Product Mix — Revenue Share</div>
+            <div class="chart-card-sub">By product category FY 2024-25</div>
+          </div>
+          <span class="chart-badge badge-green">Annual</span>
+        </div>
+        <canvas id="overviewMixChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Business Vertical Performance</div>
+          <div class="chart-card-sub">Key metrics by product line (FY 2024-25 actuals)</div>
+        </div>
+        <span class="chart-badge badge-amber">Board Report</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product Category</th><th>Production (MT)</th><th>Revenue (₹ Cr)</th>
+            <th>Margin %</th><th>YoY Growth</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-bold">Expandable Graphite</td><td>6,820</td><td>89.4</td><td>24.1%</td><td>+16.2%</td><td><span class="pill pill-green">On Track</span></td></tr>
+          <tr><td class="td-bold">Micronized Graphite</td><td>5,340</td><td>72.8</td><td>21.6%</td><td>+11.3%</td><td><span class="pill pill-green">On Track</span></td></tr>
+          <tr><td class="td-bold">High Purity Graphite</td><td>4,180</td><td>81.2</td><td>26.4%</td><td>+22.7%</td><td><span class="pill pill-green">On Track</span></td></tr>
+          <tr><td class="td-bold">Graphene Materials</td><td>2,080</td><td>40.6</td><td>32.8%</td><td>+38.4%</td><td><span class="pill pill-amber">Scaling</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 2 — PRODUCTION DASHBOARD            -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p2" class="panel">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Actual Production (YTD)</div>
+      <div class="kpi-value">18,420 MT</div>
+      <span class="kpi-delta up">↑ 12.3%</span>
+      <div class="kpi-sub">Target: 19,000 MT</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Machine Utilisation</div>
+      <div class="kpi-value">94.2%</div>
+      <span class="kpi-delta up">↑ 3.1%</span>
+      <div class="kpi-sub">OEE Target: 95%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Production Efficiency</div>
+      <div class="kpi-value">91.8%</div>
+      <span class="kpi-delta up">↑ 1.4%</span>
+      <div class="kpi-sub">Benchmark: 92%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Defect / Rejection Rate</div>
+      <div class="kpi-value">1.24%</div>
+      <span class="kpi-delta up">↓ 0.3%</span>
+      <div class="kpi-sub">Target: &lt;1.0%</div>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="section-header">
+      <div class="section-title">Production Analytics</div>
+      <div class="section-desc">Volume trends, efficiency metrics and product-wise output — FY 2024-25</div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:1.5rem">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Production Volume Trend — Monthly</div>
+          <div class="chart-card-sub">Actual vs. Target production in Metric Tonnes (Apr 2024 – Mar 2025)</div>
+        </div>
+        <span class="chart-badge badge-blue">Monthly View</span>
+      </div>
+      <canvas id="prodTrendChart" style="max-height:260px"></canvas>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Production by Product Category</div>
+            <div class="chart-card-sub">FY 2024-25 total output in MT</div>
+          </div>
+          <span class="chart-badge badge-green">Category</span>
+        </div>
+        <canvas id="prodCategoryChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Efficiency & Utilisation Trend</div>
+            <div class="chart-card-sub">Monthly OEE & Efficiency % (Apr–Mar)</div>
+          </div>
+          <span class="chart-badge badge-amber">OEE</span>
+        </div>
+        <canvas id="efficiencyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Expandable Graphite</div>
+        <div class="metric-value">6,820 MT</div>
+        <div class="metric-sub">37.0% of total output</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width:74%;background:#2563EB"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Micronized Graphite</div>
+        <div class="metric-value">5,340 MT</div>
+        <div class="metric-sub">29.0% of total output</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width:58%;background:#22C55E"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">High Purity Graphite</div>
+        <div class="metric-value">4,180 MT</div>
+        <div class="metric-sub">22.7% of total output</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width:45%;background:#F59E0B"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Graphene Materials</div>
+        <div class="metric-value">2,080 MT</div>
+        <div class="metric-sub">11.3% of total output</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width:24%;background:#8B5CF6"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 3 — INVENTORY DASHBOARD             -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p3" class="panel">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Inventory Value</div>
+      <div class="kpi-value">₹63.2 Cr</div>
+      <span class="kpi-delta up">↑ 4.2%</span>
+      <div class="kpi-sub">As of 31 March 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Inventory Turnover</div>
+      <div class="kpi-value">8.4×</div>
+      <span class="kpi-delta up">↑ 0.6×</span>
+      <div class="kpi-sub">Industry avg: 7.2×</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Stock Aging > 90 days</div>
+      <div class="kpi-value">₹4.8 Cr</div>
+      <span class="kpi-delta down">↑ 8.2%</span>
+      <div class="kpi-sub">Action required</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Low Stock Alerts</div>
+      <div class="kpi-value">7 Items</div>
+      <span class="kpi-delta down">↑ 3</span>
+      <div class="kpi-sub">Replenishment triggered</div>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="section-header">
+      <div class="section-title">Inventory Analytics</div>
+      <div class="section-desc">Stock distribution, aging analysis and category breakdown</div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Inventory Category Distribution</div>
+            <div class="chart-card-sub">Value by category (₹ Crore)</div>
+          </div>
+          <span class="chart-badge badge-blue">Current</span>
+        </div>
+        <canvas id="invCategoryChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Stock Aging Analysis</div>
+            <div class="chart-card-sub">Value by age bucket (₹ Crore)</div>
+          </div>
+          <span class="chart-badge badge-amber">Aging</span>
+        </div>
+        <canvas id="invAgingChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Inventory Status by SKU Category</div>
+          <div class="chart-card-sub">Stock levels, reorder points and days on hand</div>
+        </div>
+        <span class="chart-badge badge-green">SKU View</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Material</th><th>Category</th><th>Qty (MT)</th><th>Value (₹ Cr)</th><th>Days on Hand</th><th>Reorder Level</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-bold">Natural Graphite Ore</td><td>Raw Material</td><td>1,240</td><td>12.4</td><td>28</td><td>800 MT</td><td><span class="pill pill-green">Adequate</span></td></tr>
+          <tr><td class="td-bold">Expandable Graphite FG</td><td>Finished Goods</td><td>380</td><td>14.2</td><td>18</td><td>200 MT</td><td><span class="pill pill-green">Adequate</span></td></tr>
+          <tr><td class="td-bold">Micronized Graphite FG</td><td>Finished Goods</td><td>220</td><td>8.6</td><td>14</td><td>250 MT</td><td><span class="pill pill-amber">Low Stock</span></td></tr>
+          <tr><td class="td-bold">Chemical Additives</td><td>Raw Material</td><td>84</td><td>4.8</td><td>22</td><td>100 MT</td><td><span class="pill pill-amber">Low Stock</span></td></tr>
+          <tr><td class="td-bold">Graphene Nano Powder</td><td>WIP / Semi</td><td>46</td><td>9.2</td><td>12</td><td>30 MT</td><td><span class="pill pill-green">Adequate</span></td></tr>
+          <tr><td class="td-bold">Packaging Materials</td><td>Consumable</td><td>142</td><td>1.8</td><td>35</td><td>200 MT</td><td><span class="pill pill-red">Critical</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 4 — PROCUREMENT DASHBOARD           -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p4" class="panel">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Monthly Purchase Value</div>
+      <div class="kpi-value">₹14.6 Cr</div>
+      <span class="kpi-delta up">↑ 7.2%</span>
+      <div class="kpi-sub">March 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Vendor Count</div>
+      <div class="kpi-value">48</div>
+      <span class="kpi-delta up">+4 New</span>
+      <div class="kpi-sub">Domestic + International</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Open Purchase Orders</div>
+      <div class="kpi-value">127</div>
+      <span class="kpi-delta down">12 Overdue</span>
+      <div class="kpi-sub">Value: ₹22.4 Cr</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">On-Time Delivery Rate</div>
+      <div class="kpi-value">88.3%</div>
+      <span class="kpi-delta down">↓ 1.2%</span>
+      <div class="kpi-sub">Target: 92%</div>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="section-header">
+      <div class="section-title">Procurement Intelligence</div>
+      <div class="section-desc">Vendor spend analysis, material cost trends and purchase order insights</div>
+    </div>
+
+    <div class="chart-grid-2" style="margin-bottom:1.5rem">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Purchase Order Trend</div>
+            <div class="chart-card-sub">Monthly PO value (₹ Crore) — FY 2024-25</div>
+          </div>
+          <span class="chart-badge badge-blue">Monthly</span>
+        </div>
+        <canvas id="procPOChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Material Cost Trend</div>
+            <div class="chart-card-sub">Key raw material price index (Base=100)</div>
+          </div>
+          <span class="chart-badge badge-amber">Price Index</span>
+        </div>
+        <canvas id="procCostChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:1.5rem">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Top Supplier Spend Analysis</div>
+          <div class="chart-card-sub">FY 2024-25 cumulative spend (₹ Crore)</div>
+        </div>
+        <span class="chart-badge badge-green">Vendor</span>
+      </div>
+      <div style="padding: 8px 0">
+        <div class="supplier-row"><span class="supplier-name">Bharat Graphite Mines</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:88%"></div></div><span class="supplier-val">₹38.4 Cr</span></div>
+        <div class="supplier-row"><span class="supplier-name">Shandong ChemCo</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:72%;background:linear-gradient(90deg,#22C55E,#4ADE80)"></div></div><span class="supplier-val">₹31.2 Cr</span></div>
+        <div class="supplier-row"><span class="supplier-name">Gujarat Chem Industries</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:58%;background:linear-gradient(90deg,#F59E0B,#FCD34D)"></div></div><span class="supplier-val">₹24.8 Cr</span></div>
+        <div class="supplier-row"><span class="supplier-name">Tata Packaging Ltd</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:42%;background:linear-gradient(90deg,#8B5CF6,#A78BFA)"></div></div><span class="supplier-val">₹18.2 Cr</span></div>
+        <div class="supplier-row"><span class="supplier-name">MidEast Oils Corp</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:32%;background:linear-gradient(90deg,#EF4444,#F87171)"></div></div><span class="supplier-val">₹13.9 Cr</span></div>
+        <div class="supplier-row"><span class="supplier-name">Others (43 vendors)</span><div class="supplier-bar-wrap"><div class="supplier-bar-fill" style="width:20%;background:linear-gradient(90deg,#64748B,#94A3B8)"></div></div><span class="supplier-val">₹8.6 Cr</span></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Material Price Movement</div>
+          <div class="chart-card-sub">Key inputs — quarterly price change vs. prior period</div>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Material</th><th>Unit</th><th>Q1 Price (₹)</th><th>Q4 Price (₹)</th><th>Change %</th><th>Trend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-bold">Graphite Ore (Natural)</td><td>Per MT</td><td>8,200</td><td>8,640</td><td>+5.4%</td><td><span class="pill pill-amber">Rising</span></td></tr>
+          <tr><td class="td-bold">Sulphuric Acid</td><td>Per MT</td><td>4,800</td><td>5,240</td><td>+9.2%</td><td><span class="pill pill-red">High Rise</span></td></tr>
+          <tr><td class="td-bold">Acetic Anhydride</td><td>Per Kg</td><td>182</td><td>194</td><td>+6.6%</td><td><span class="pill pill-amber">Rising</span></td></tr>
+          <tr><td class="td-bold">Packaging (HDPE bags)</td><td>Per Unit</td><td>24</td><td>22</td><td>-8.3%</td><td><span class="pill pill-green">Falling</span></td></tr>
+          <tr><td class="td-bold">Industrial Oils</td><td>Per Ltr</td><td>96</td><td>98</td><td>+2.1%</td><td><span class="pill pill-green">Stable</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 5 — FINANCE DASHBOARD               -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p5" class="panel">
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Revenue (FY25)</div>
+      <div class="kpi-value">₹284 Cr</div>
+      <span class="kpi-delta up">↑ 18.4%</span>
+      <div class="kpi-sub">Target: ₹295 Cr</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">EBITDA</div>
+      <div class="kpi-value">₹63.6 Cr</div>
+      <span class="kpi-delta up">↑ 22.1%</span>
+      <div class="kpi-sub">Margin: 22.4%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Working Capital</div>
+      <div class="kpi-value">₹48.2 Cr</div>
+      <span class="kpi-delta down">↑ 3.8%</span>
+      <div class="kpi-sub">Cycle: 62 days</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Net Cash Position</div>
+      <div class="kpi-value">₹22.4 Cr</div>
+      <span class="kpi-delta up">↑ 14.2%</span>
+      <div class="kpi-sub">Operating Cashflow</div>
+    </div>
+  </div>
+
+  <div class="section-body">
+    <div class="section-header">
+      <div class="section-title">Financial Performance</div>
+      <div class="section-desc">Revenue, EBITDA, working capital and cashflow analysis — FY 2024-25</div>
+    </div>
+
+    <div class="fin-tiles">
+      <div class="fin-tile">
+        <div class="fin-tile-label">EBITDA Margin</div>
+        <div class="fin-tile-val">22.4%</div>
+        <div class="fin-tile-sub">Target 24% by FY26</div>
+        <div class="fin-tile-accent" style="color:var(--green)">↑ 1.8% YoY</div>
+      </div>
+      <div class="fin-tile">
+        <div class="fin-tile-label">Working Capital Cycle</div>
+        <div class="fin-tile-val">62 days</div>
+        <div class="fin-tile-sub">Target: &lt;55 days</div>
+        <div class="fin-tile-accent" style="color:var(--amber)">↑ 4 days YoY</div>
+      </div>
+      <div class="fin-tile">
+        <div class="fin-tile-label">Order to Cash Days</div>
+        <div class="fin-tile-val">38 days</div>
+        <div class="fin-tile-sub">Industry: 45 days</div>
+        <div class="fin-tile-accent" style="color:var(--green)">↓ 3 days improved</div>
+      </div>
+      <div class="fin-tile">
+        <div class="fin-tile-label">Inventory Turnover</div>
+        <div class="fin-tile-val">8.4×</div>
+        <div class="fin-tile-sub">Industry avg: 7.2×</div>
+        <div class="fin-tile-accent" style="color:var(--green)">↑ 0.6× YoY</div>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Revenue vs. Cost Trend</div>
+            <div class="chart-card-sub">Monthly actuals (₹ Crore) — FY 2024-25</div>
+          </div>
+          <span class="chart-badge badge-blue">P&L View</span>
+        </div>
+        <canvas id="finRevCostChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">Operating Cashflow Trend</div>
+            <div class="chart-card-sub">Monthly cash generation (₹ Crore)</div>
+          </div>
+          <span class="chart-badge badge-green">Cashflow</span>
+        </div>
+        <canvas id="finCashflowChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Receivables vs. Payables</div>
+          <div class="chart-card-sub">Month-end balances (₹ Crore)</div>
+        </div>
+        <span class="chart-badge badge-amber">Working Capital</span>
+      </div>
+      <canvas id="finRecPayChart" style="max-height:200px"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PANEL 6 — DATA CONNECT                    -->
+<!-- ══════════════════════════════════════════ -->
+<div id="p6" class="panel">
+  <div class="section-body" style="max-width:800px;margin:0 auto;padding-top:3rem">
+    <div class="section-header" style="text-align:center;margin-bottom:2.5rem">
+      <div class="section-title" style="font-size:26px">Connect Your Data</div>
+      <div class="section-desc">Import live manufacturing data from your ERP or data sources to populate this dashboard with actuals.</div>
+    </div>
+
+    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">📁</div>
+      <div class="upload-title">Upload Excel / CSV File</div>
+      <div class="upload-sub">Drag & drop or click to browse · .xlsx, .xls, .csv supported</div>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileUpload(this)">
+    </div>
+
+    <div id="fileInfo" style="display:none;margin-top:1rem;padding:12px 16px;background:var(--green-light);border:1px solid #86EFAC;border-radius:10px;color:#166534;font-size:13px;font-weight:500;"></div>
+
+    <div class="connect-options">
+      <div class="connect-btn" onclick="showToast('Google Sheets integration coming soon')">
+        <div class="connect-btn-icon">📊</div>
+        <div class="connect-btn-label">Google Sheets</div>
+        <div class="connect-btn-sub">Paste sheet URL to sync</div>
+      </div>
+      <div class="connect-btn" onclick="showToast('ERP API connection configured')">
+        <div class="connect-btn-icon">⚙️</div>
+        <div class="connect-btn-label">ERP / API</div>
+        <div class="connect-btn-sub">SAP, Oracle, Odoo connect</div>
+      </div>
+      <div class="connect-btn" onclick="showToast('Database connection coming soon')">
+        <div class="connect-btn-icon">🗄️</div>
+        <div class="connect-btn-label">SQL Database</div>
+        <div class="connect-btn-sub">MySQL, PostgreSQL, MSSQL</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;background:white;border:1px solid var(--grey-200);border-radius:14px;padding:1.5rem">
+      <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:1rem">Expected Data Format</div>
+      <table class="data-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Example</th><th>Dashboard Panel</th></tr></thead>
+        <tbody>
+          <tr><td class="td-bold">Date</td><td>Date</td><td>2025-03-01</td><td>All panels</td></tr>
+          <tr><td class="td-bold">Product_Name</td><td>Text</td><td>Expandable Graphite</td><td>Production</td></tr>
+          <tr><td class="td-bold">Production_MT</td><td>Number</td><td>1420</td><td>Production</td></tr>
+          <tr><td class="td-bold">Revenue_Cr</td><td>Number</td><td>23.7</td><td>Finance</td></tr>
+          <tr><td class="td-bold">Inventory_Value_Cr</td><td>Number</td><td>63.2</td><td>Inventory</td></tr>
+          <tr><td class="td-bold">Purchase_Value_Cr</td><td>Number</td><td>14.6</td><td>Procurement</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:1rem;padding:10px 14px;background:var(--grey-50);border-radius:8px;font-size:12px;color:var(--text-secondary)">
+        💡 <strong>Tip:</strong> Download the template Excel file to get started quickly with the correct column structure.
+        <button class="btn-action btn-primary" style="margin-left:12px;font-size:11px" onclick="showToast('Template download started')">⬇ Download Template</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- CLOSING SLIDE — THANK YOU                 -->
+<!-- ══════════════════════════════════════════ -->
+<div id="pClosing" class="panel">
+  <div class="closing">
+    <div class="geo-deco">PG</div>
+    <div class="closing-inner">
+      <div class="hero-badge" style="margin:0 auto 2rem">PranaGraf Materials & Technologies</div>
+      <h2>Thank <span>You</span></h2>
+      <div class="closing-divider"></div>
+      <p class="closing-msg">Digital visibility enables smarter manufacturing decisions.</p>
+      <div class="closing-author">Bharath Pareekh</div>
+      <div class="closing-role">ERP & Digital Transformation</div>
+      <div style="margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-action btn-primary" onclick="showPanel('p1', document.querySelector('.nav-tab'))">↩ Back to Overview</button>
+        <button class="btn-action btn-ghost" style="background:rgba(255,255,255,0.1);color:white" onclick="downloadPDF()">⬇ Export Full Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✓ <span id="toastMsg"></span></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SCRIPTS                                   -->
+<!-- ══════════════════════════════════════════ -->
+<script>
+const MONTHS = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const BLUE = '#2563EB', GREEN = '#22C55E', AMBER = '#F59E0B', RED = '#EF4444',
+      BLUE2 = '#3B82F6', PURPLE = '#8B5CF6', TEAL = '#06B6D4';
+
+// Defaults
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#64748B';
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.plugins.legend.labels.padding = 14;
+
+function mkGrid() {
+  return { color: '#F1F5F9', drawBorder: false };
+}
+function mkAxes(yLabel) {
+  return {
+    x: { grid: mkGrid(), ticks: { color: '#94A3B8' } },
+    y: { grid: mkGrid(), ticks: { color: '#94A3B8' }, beginAtZero: true,
+         title: yLabel ? { display: true, text: yLabel, color: '#94A3B8', font: { size: 10 } } : undefined }
+  };
+}
+function areaDataset(label, data, color, fill=true) {
+  return {
+    label, data, borderColor: color, backgroundColor: fill ? color + '15' : 'transparent',
+    borderWidth: 2.5, fill, tension: 0.4, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: color
+  };
+}
+function barDataset(label, data, color) {
+  return { label, data, backgroundColor: color + 'CC', borderRadius: 4, borderSkipped: false };
+}
+
+// ── PANEL 1 Charts ──
+new Chart(document.getElementById('overviewRevenueChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Actual Revenue', [17.2,18.4,19.1,20.6,21.2,20.8,22.1,22.4,23.0,22.8,23.4,23.7], BLUE),
+      areaDataset('Forecast', [17.0,18.0,19.0,20.0,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5], '#94A3B8', false),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'top' } }, scales: mkAxes('₹ Crore') }
+});
+
+new Chart(document.getElementById('overviewMixChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Expandable Graphite','Micronized Graphite','High Purity Graphite','Graphene Materials'],
+    datasets: [{ data: [89.4,72.8,81.2,40.6], backgroundColor: [BLUE, GREEN, AMBER, PURPLE],
+      borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }]
+  },
+  options: { responsive:true, cutout: '70%',
+    plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ` ₹${c.raw} Cr` } } } }
+});
+
+// ── PANEL 2 Charts ──
+new Chart(document.getElementById('prodTrendChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Actual Production (MT)', [1380,1420,1480,1560,1600,1540,1610,1620,1680,1560,1590,1620], BLUE),
+      areaDataset('Target (MT)', [1500,1520,1540,1560,1580,1580,1600,1600,1620,1640,1640,1660], '#94A3B8', false),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'top' } }, scales: mkAxes('Metric Tonnes') }
+});
+
+new Chart(document.getElementById('prodCategoryChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Expandable\nGraphite','Micronized\nGraphite','High Purity\nGraphite','Graphene\nMaterials'],
+    datasets: [barDataset('FY 2024-25 Output (MT)', [6820,5340,4180,2080], BLUE)]
+  },
+  options: { responsive:true, plugins: { legend: { display: false } }, scales: mkAxes('MT') }
+});
+
+new Chart(document.getElementById('efficiencyChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Machine Utilisation %', [91.2,92.4,93.0,94.1,94.8,93.6,94.2,95.0,94.6,93.8,94.4,94.2], GREEN),
+      areaDataset('Production Efficiency %', [89.4,90.2,91.1,91.8,92.2,91.0,91.6,92.4,91.9,91.2,91.8,91.8], AMBER, false),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'top' } }, scales: { ...mkAxes('%'), y: { ...mkAxes('%').y, min:85, max:100 } } }
+});
+
+// ── PANEL 3 Charts ──
+new Chart(document.getElementById('invCategoryChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Raw Material','Work in Progress','Finished Goods'],
+    datasets: [{ data: [28.4,14.6,20.2], backgroundColor: [BLUE, AMBER, GREEN],
+      borderWidth: 2, borderColor: '#fff', hoverOffset: 6 }]
+  },
+  options: { responsive:true, cutout:'65%',
+    plugins: { legend: { position:'bottom' }, tooltip: { callbacks: { label: c => ` ₹${c.raw} Cr` } } } }
+});
+
+new Chart(document.getElementById('invAgingChart'), {
+  type: 'bar',
+  data: {
+    labels: ['0–30 Days','30–60 Days','60–90 Days','90+ Days'],
+    datasets: [barDataset('Value (₹ Crore)', [32.6,14.4,11.4,4.8], BLUE)]
+  },
+  options: {
+    responsive:true, plugins: { legend: { display:false } },
+    scales: { ...mkAxes('₹ Crore'), x: { ...mkAxes().x },
+      y: { ...mkAxes().y,
+        ticks: { callback: v => `₹${v}Cr`, color:'#94A3B8' } } },
+    elements: { bar: { backgroundColor: (ctx) => {
+      const colors = [BLUE+CC, GREEN+CC, AMBER+CC, RED+CC];
+      return [BLUE+'CC',GREEN+'CC',AMBER+'CC',RED+'CC'][ctx.dataIndex];
+    } } }
+  }
+});
+
+// Fix color per bar in aging
+const agingChart = Chart.getChart('invAgingChart');
+if(agingChart) {
+  agingChart.data.datasets[0].backgroundColor = [BLUE+'CC', GREEN+'CC', AMBER+'CC', RED+'CC'];
+  agingChart.update();
+}
+
+// ── PANEL 4 Charts ──
+new Chart(document.getElementById('procPOChart'), {
+  type: 'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [barDataset('PO Value (₹ Cr)', [11.2,12.4,13.1,13.8,14.2,13.6,14.0,14.8,14.4,13.9,14.2,14.6], BLUE)]
+  },
+  options: { responsive:true, plugins: { legend: { display:false } }, scales: mkAxes('₹ Crore') }
+});
+
+new Chart(document.getElementById('procCostChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Graphite Ore', [100,102,104,106,107,108,106,109,110,111,112,113], BLUE),
+      areaDataset('Chemical Additives', [100,103,106,108,112,110,114,116,118,116,118,120], RED, false),
+      areaDataset('Packaging', [100,99,98,97,96,97,96,95,94,94,93,92], GREEN, false),
+      areaDataset('Industrial Oils', [100,101,101,102,103,102,103,103,104,104,103,104], AMBER, false),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'right', labels: { boxWidth: 8 } } }, scales: mkAxes('Index') }
+});
+
+// ── PANEL 5 Charts ──
+new Chart(document.getElementById('finRevCostChart'), {
+  type: 'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      barDataset('Revenue', [17.2,18.4,19.1,20.6,21.2,20.8,22.1,22.4,23.0,22.8,23.4,23.7], BLUE),
+      barDataset('Cost of Goods', [12.8,13.6,14.2,15.1,15.6,15.4,16.2,16.4,16.9,16.8,17.2,17.4], AMBER),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'top' } }, scales: mkAxes('₹ Crore') }
+});
+
+new Chart(document.getElementById('finCashflowChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Operating Cashflow', [1.4,1.8,2.2,2.6,2.8,2.4,2.9,3.0,3.2,2.8,3.4,3.6], GREEN),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { display:false } }, scales: mkAxes('₹ Crore') }
+});
+
+new Chart(document.getElementById('finRecPayChart'), {
+  type: 'line',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      areaDataset('Receivables', [38.2,40.4,42.1,44.6,46.2,44.8,47.1,48.2,49.0,47.8,48.4,49.2], BLUE),
+      areaDataset('Payables', [22.4,24.2,25.8,26.4,28.2,27.6,28.8,29.6,30.2,29.4,30.4,31.2], RED),
+    ]
+  },
+  options: { responsive:true, plugins: { legend: { position:'top' } }, scales: mkAxes('₹ Crore') }
+});
+
+// ── NAV ──
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// Bottom nav for closing slide
+document.querySelectorAll('.nav-tab').forEach((tab, i) => {
+  tab.addEventListener('click', function() {
+    const panels = ['p1','p2','p3','p4','p5','p6'];
+    showPanel(panels[i], this);
+  });
+});
+
+// Thank You button in topbar (if added) — append closing slide tab
+const navTabs = document.querySelector('.nav-tabs');
+const tyBtn = document.createElement('button');
+tyBtn.className = 'nav-tab';
+tyBtn.textContent = 'Thank You';
+tyBtn.onclick = () => {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('pClosing').classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  tyBtn.classList.add('active');
+};
+navTabs.appendChild(tyBtn);
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── FILE UPLOAD ──
+function handleFileUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const info = document.getElementById('fileInfo');
+  info.style.display = 'block';
+  info.textContent = `✓ File loaded: ${file.name} (${(file.size/1024).toFixed(1)} KB) — Data integration ready. Contact your ERP admin to map columns.`;
+  showToast(`File "${file.name}" uploaded successfully`);
+}
+
+// ── PDF EXPORT ──
+function downloadPDF() {
+  showToast('Preparing PDF export — please use browser Print → Save as PDF');
+  setTimeout(() => window.print(), 800);
+}
+
+// ── DATE ──
+document.querySelectorAll('.date-badge').forEach(el => {
+  el.textContent = 'FY 2024–25 · Q4 · ' + new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+});
+</script>
+</body>
+</html>
